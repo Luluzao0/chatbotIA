@@ -592,20 +592,16 @@ def main():
         enviar = st.button("📤 Enviar", use_container_width=True)
     
     # Processar mensagem
-    if (enviar or user_input) and user_input.strip():
+    if enviar and user_input.strip():
         # Adicionar mensagem do usuário
         adicionar_mensagem('usuario', user_input)
-        
         # Processar e obter resposta
         resposta = responder_usuario(user_input)
-        
         # Adicionar resposta do bot
         adicionar_mensagem('bot', resposta)
-        
         # Limpar aguardando_resposta se não for submenu
         if not any(submenu in resposta for submenu in ['Responda com:', 'responda com', 'me diga:']):
-            st.session_state.aguardando_resposta = None
-        
+            st.session_state.aguardando_resposta = ""
         # Recarregar a página para mostrar as novas mensagens
         st.rerun()
 
