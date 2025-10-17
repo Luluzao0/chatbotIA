@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Atendente - Suporte Técnico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for attendant dashboard */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .dashboard-header {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .dashboard-header h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+            color: var(--text);
+        }
+
+        .dashboard-header p {
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .tickets-container {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .tickets-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tickets-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: var(--text);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background: var(--background);
+            color: var(--text);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: var(--card);
+            border-color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tickets-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .ticket-item {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .ticket-item:hover {
+            background: var(--background);
+        }
+
+        .ticket-item:last-child {
+            border-bottom: none;
+        }
+
+        .ticket-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .ticket-id {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .ticket-priority {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .priority-alta {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .priority-média {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+        }
+
+        .priority-baixa {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .ticket-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .info-item {
+            font-size: 14px;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .ticket-problem {
+            background: var(--background);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .problem-type {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .attempted-solutions {
+            font-size: 13px;
+            color: var(--text-secondary);
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0 0;
+        }
+
+        .attempted-solutions li {
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .attempted-solutions li:before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: var(--primary);
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-accept {
+            flex: 1;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .btn-accept:hover {
+            opacity: 0.9;
+        }
+
+        .btn-view {
+            padding: 10px 20px;
+            background: var(--background);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-view:hover {
+            background: var(--card);
+            border-color: var(--primary);
+        }
+
+        .empty-state {
+            padding: 60px 24px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Modal for ticket details */
+        .ticket-modal .modal-content {
+            max-width: 900px;
+        }
+
+        .conversation-log {
+            max-height: 400px;
+            overflow-y: auto;
+            background: var(--background);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .log-message {
+            margin-bottom: 16px;
+            padding: 12px;
+            background: var(--card);
+            border-radius: 6px;
+        }
+
+        .log-message.user {
+            border-left: 3px solid var(--primary);
+        }
+
+        .log-message.bot {
+            border-left: 3px solid var(--text-secondary);
+        }
+
+        .log-timestamp {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .log-text {
+            color: var(--text);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1>🎧 Painel do Atendente</h1>
+            <p>Suporte Técnico de TI - Gerenciamento de Chamados</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalTickets">0</div>
+                <div class="stat-label">Total de Chamados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pendingTickets">0</div>
+                <div class="stat-label">Pendentes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="inProgressTickets">0</div>
+                <div class="stat-label">Em Andamento</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="resolvedTickets">0</div>
+                <div class="stat-label">Resolvidos</div>
+            </div>
+        </div>
+
+        <!-- Tickets List -->
+        <div class="tickets-container">
+            <div class="tickets-header">
+                <h2>Chamados</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="Pendente">Pendentes</button>
+                    <button class="filter-btn" data-filter="Em Andamento">Em Andamento</button>
+                    <button class="filter-btn" data-filter="Resolvido">Resolvidos</button>
+                </div>
+            </div>
+            <div class="tickets-list" id="ticketsList">
+                <!-- Tickets will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Detail Modal -->
+    <div class="modal ticket-modal" id="ticketModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTicketId">Chamado #0000</h2>
+                <button class="modal-close" id="closeTicketModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ticket-info" id="modalTicketInfo">
+                    <!-- Ticket info will be loaded here -->
+                </div>
+                
+                <h3 style="margin: 24px 0 12px 0; color: var(--text);">Histórico da Conversa</h3>
+                <div class="conversation-log" id="conversationLog">
+                    <!-- Conversation will be loaded here -->
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text); font-weight: 500;">
+                        Atualizar Status:
+                    </label>
+                    <select id="statusSelect" class="form-control" style="width: 100%; margin-bottom: 16px;">
+                        <option value="Pendente">Pendente</option>
+                        <option value="Em Andamento">Em Andamento</option>
+                        <option value="Resolvido">Resolvido</option>
+                    </select>
+                    <button class="btn-accept" id="updateStatusBtn">Atualizar Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="atendente.js"></script>
+</body>
+</html>

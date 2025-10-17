@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suporte Técnico - Assistente Virtual de TI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="chat-wrapper">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="header-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1>Suporte Técnico</h1>
+                    <p>Assistente Virtual de TI</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <a href="atendente.html" class="history-btn" title="Painel do Atendente" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </a>
+                    <button class="history-btn" id="historyBtn" title="Ver Histórico">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="messages-container" id="messagesContainer">
+                <!-- Messages will be inserted here -->
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions" id="quickActions">
+                <p class="quick-actions-label">Problemas comuns:</p>
+                <div class="quick-actions-grid">
+                    <button class="quick-action-btn" data-action="internet">🌐 Problemas de Internet</button>
+                    <button class="quick-action-btn" data-action="lento">🐌 Computador Lento</button>
+                    <button class="quick-action-btn" data-action="impressora">🖨️ Problemas com Impressora</button>
+                    <button class="quick-action-btn" data-action="senha">🔐 Redefinir Senha</button>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    class="message-input" 
+                    placeholder="Digite sua mensagem..."
+                    autocomplete="off"
+                >
+                <button id="sendBtn" class="send-btn" title="Enviar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Histórico de Conversas</h2>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body" id="historyList">
+                <!-- History items will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="clearHistoryBtn">Limpar Histórico</button>
+                <button class="btn-primary" id="exportHistoryBtn">Exportar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Configuration Modal -->
+    <div class="config-banner" id="configBanner">
+        <div class="config-content">
+            <p>⚠️ Configure sua chave de API para ativar a IA</p>
+            <button class="config-btn" id="configBtn">Configurar</button>
+        </div>
+    </div>
+
+    <div class="modal" id="configModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Configuração de IA</h2>
+                <button class="modal-close" id="closeConfigBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="apiProvider">Provedor de IA:</label>
+                    <select id="apiProvider" class="form-control">
+                        <option value="openai">OpenAI (GPT)</option>
+                        <option value="anthropic">Anthropic (Claude)</option>
+                        <option value="groq">Groq (Llama)</option>
+                        <option value="codehere">Codehere AI</option>
+                        <option value="mock">Modo Simulado (sem API)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="apiKey">Chave de API:</label>
+                    <input type="password" id="apiKey" class="form-control" placeholder="sk-...">
+                    <small>Sua chave é armazenada localmente e nunca é enviada para nossos servidores</small>
+                </div>
+                <div class="form-group">
+                    <label for="aiModel">Modelo:</label>
+                    <select id="aiModel" class="form-control">
+                        <option value="gpt-4">GPT-4</option>
+                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                        <option value="claude-3">Claude 3</option>
+                        <option value="llama-3">Llama 3</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelConfigBtn">Cancelar</button>
+                <button class="btn-primary" id="saveConfigBtn">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
